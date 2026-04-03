@@ -24,9 +24,9 @@ public class User {
     @XmlElement(name = "password")
     private String password;
 
-    // We'll mark transient for orderHistory to avoid circular references in SOAP
+    // Order history (populated by getUserProfile)
     @XmlElement(name = "orderHistory")
-    private transient List<Order> orderHistory;
+    private List<Order> orderHistory;
 
     // Required for JAXB
     public User() {

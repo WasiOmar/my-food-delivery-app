@@ -11,6 +11,7 @@ com\example\fooddelivery\endpoint\PaymentEndpoint.class
 com\example\fooddelivery\model\MenuItem.class
 com\example\fooddelivery\FoodDeliveryApplication.class
 com\example\fooddelivery\service\OrderService.class
+com\example\fooddelivery\endpoint\UserEndpoint.class
 com\example\fooddelivery\service\UserService.class
 com\example\fooddelivery\model\OrderConfirmation.class
 com\example\fooddelivery\dao\RestaurantDAO.class

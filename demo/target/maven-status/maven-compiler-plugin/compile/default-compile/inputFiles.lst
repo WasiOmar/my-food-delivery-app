@@ -2,6 +2,7 @@ C:\FoodApp\demo\src\main\java\com\example\fooddelivery\model\OrderConfirmation.j
 C:\FoodApp\demo\src\main\java\com\example\fooddelivery\model\Payment.java
 C:\FoodApp\demo\src\main\java\com\example\fooddelivery\service\OrderService.java
 C:\FoodApp\demo\src\main\java\com\example\fooddelivery\dao\AddOnDAO.java
+C:\FoodApp\demo\src\main\java\com\example\fooddelivery\endpoint\UserEndpoint.java
 C:\FoodApp\demo\src\main\java\com\example\fooddelivery\endpoint\RestaurantEndpoint.java
 C:\FoodApp\demo\src\main\java\com\example\fooddelivery\TestDataSeeder.java
 C:\FoodApp\demo\src\main\java\com\example\fooddelivery\dao\OrderDAO.java

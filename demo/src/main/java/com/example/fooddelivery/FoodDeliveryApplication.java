@@ -4,6 +4,7 @@ import com.example.fooddelivery.endpoint.MenuEndpoint;
 import com.example.fooddelivery.endpoint.OrderEndpoint;
 import com.example.fooddelivery.endpoint.PaymentEndpoint;
 import com.example.fooddelivery.endpoint.RestaurantEndpoint;
+import com.example.fooddelivery.endpoint.UserEndpoint;
 import com.example.fooddelivery.util.DatabaseConnection;
 
 import jakarta.xml.ws.Endpoint;
@@ -26,6 +27,12 @@ public class FoodDeliveryApplication {
             String restaurantUrl = "http://localhost:8081/restaurant";
             restaurantEndpoint.publish(restaurantUrl);
             System.out.println("Restaurant Service published at: " + restaurantUrl + "?wsdl");
+
+            // Publish User Service
+            Endpoint userEndpoint = Endpoint.create(new UserEndpoint());
+            String userUrl = "http://localhost:8081/user";
+            userEndpoint.publish(userUrl);
+            System.out.println("User Service published at: " + userUrl + "?wsdl");
 
             // Publish Menu Service
             Endpoint menuEndpoint = Endpoint.create(new MenuEndpoint());
