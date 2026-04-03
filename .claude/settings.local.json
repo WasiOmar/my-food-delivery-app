@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn clean:*)",
+      "Bash(java -version)",
+      "Bash(where mvn:*)",
+      "Bash(mvn dependency:tree -q)",
+      "Bash(curl -s http://localhost:8081/restaurant?wsdl)",
+      "Bash(curl -s http://localhost:8081/menu?wsdl)",
+      "Bash(curl -s http://localhost:8081/order?wsdl)",
+      "Bash(curl -s http://localhost:8081/payment?wsdl)",
+      "Bash(sqlite3:*)",
+      "Bash(jps -l)",
+      "Bash(jobs:*)"
+    ]
+  }
+}
