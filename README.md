@@ -286,19 +286,34 @@ C:/FoodApp/
 
 ---
 
-## Database Schema
+## Database
 
-7 tables with foreign key constraints:
+### SQLite (`food_delivery.db`)
 
-- `users` (user_id, username, password, email, full_name, address, phone, is_admin)
-- `restaurants` (restaurant_id, name, location, cuisine_type, phone_number, opening_hours, is_open)
-- `menu_items` (item_id, restaurant_id, name, description, price, available) + FK
-- `orders` (order_id, user_id, restaurant_id, delivery_address, total_amount, order_status, payment_status)
-- `order_items` (order_item_id, order_id, menu_item_id, quantity, price_at_time)
-- `payments` (payment_id, order_id, amount, payment_method, payment_status, transaction_id, paid_at)
-- `add_ons` (add_on_id, item_id, name, price)
+File-based relational database with **7 normalized tables** and proper foreign key relationships.
+
+#### Tables Overview
+
+| Table | Purpose | Key Fields |
+|-------|---------|------------|
+| `users` | Customer & admin accounts | username, password, email, is_admin |
+| `restaurants` | Restaurant profiles | name, location, cuisine_type, is_open |
+| `menu_items` | Menu items per restaurant | restaurant_id (FK), name, price, available |
+| `orders` | Customer orders | user_id (FK), restaurant_id (FK), total_amount, order_status |
+| `order_items` | Items within an order | order_id (FK), menu_item_id (FK), quantity |
+| `payments` | Payment transactions | order_id (FK), amount, payment_status |
+| `add_ons` | Optional item modifiers | item_id (FK), name, price |
+
+#### Schema Highlights
+
+- **Foreign keys** with cascading deletes (menu_items → restaurants)
+- **Boolean flags** for availability (restaurant.is_open, menu_item.available)
+- **Status tracking**: order_status ("Preparing", "Out for Delivery", "Delivered"), payment_status ("Pending", "Paid", "Refunded")
+- **Price history**: order_items stores `price_at_time` to preserve original price at order moment
 
 ---
+
+## Testing
 
 ## Testing
 
@@ -359,21 +374,6 @@ npm test
 - No rate limiting → implement for production
 - No JWT/sessions → stateless auth recommended
 - WSDL public → restrict to authenticated users in production
-
----
-
-## Production Hardening Checklist
-
-- [ ] BCrypt password hashing
-- [ ] HTTPS (SSL/TLS)
-- [ ] JWT or session auth
-- [ ] Rate limiting on `/admin` and `/user/login`
-- [ ] Input sanitization for XSS prevention
-- [ ] Database backups (automated)
-- [ ] Connection pooling (HikariCP)
-- [ ] Structured logging (SLF4J/Logback)
-- [ ] Monitoring & metrics (Prometheus)
-- [ ] Load balancer + microservices split
 
 ---
 
