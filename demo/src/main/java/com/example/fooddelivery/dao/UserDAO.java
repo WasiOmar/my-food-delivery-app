@@ -15,6 +15,7 @@ public class UserDAO extends BaseDAO<User> {
         user.setName(rs.getString("name"));
         user.setEmail(rs.getString("email"));
         user.setPassword(rs.getString("password"));
+        user.setAdmin(rs.getBoolean("is_admin"));
         return user;
     }
 
@@ -43,16 +44,16 @@ public class UserDAO extends BaseDAO<User> {
      * Create a new user.
      */
     public int createUser(User user) throws SQLException {
-        String sql = "INSERT INTO users (name, email, password) VALUES (?, ?, ?)";
-        return insert(sql, user.getName(), user.getEmail(), user.getPassword());
+        String sql = "INSERT INTO users (name, email, password, is_admin) VALUES (?, ?, ?, ?)";
+        return insert(sql, user.getName(), user.getEmail(), user.getPassword(), user.isAdmin());
     }
 
     /**
      * Update an existing user.
      */
     public boolean updateUser(User user) throws SQLException {
-        String sql = "UPDATE users SET name = ?, email = ?, password = ? WHERE user_id = ?";
-        int rows = update(sql, user.getName(), user.getEmail(), user.getPassword(), user.getUserId());
+        String sql = "UPDATE users SET name = ?, email = ?, password = ?, is_admin = ? WHERE user_id = ?";
+        int rows = update(sql, user.getName(), user.getEmail(), user.getPassword(), user.isAdmin(), user.getUserId());
         return rows > 0;
     }
 

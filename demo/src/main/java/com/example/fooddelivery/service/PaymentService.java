@@ -29,26 +29,17 @@ public class PaymentService {
             throw new IllegalArgumentException("Order not found with ID: " + orderId);
         }
 
-        // Get order to get amount
-        // In real scenario, orderDAO would provide totalAmount
-        // Use separate DAO to get order
+        // Check if payment already exists
         Payment existing = paymentDAO.getPaymentByOrder(orderId);
         if (existing != null) {
             // Payment already exists, just update status
-            return paymentDAO.updatePaymentStatusByOrder(orderId, "Completed");
+            paymentDAO.updatePaymentStatusByOrder(orderId, "Completed");
+            // Also update order payment status
+            orderDAO.updatePaymentStatus(orderId, "Completed");
+            return true;
         }
 
         // Create new payment
-        // For MVP, we'll hardcode amount by fetching order
-        // In practice, the orderDAO would give us the amount
-        // Let's fetch the order to get totalAmount
-        // But our OrderDAO's getOrderById doesn't populate items.
-        // We'll trust that the amount was passed correctly from the frontend.
-        // Let's use a default amount or throw error.
-        // Actually, we can get totalAmount from orders table directly.
-        // We'll use a direct query via DAO.
-
-        // Since orderDAO.getOrderById returns an Order with totalAmount, let's use that
         var order = orderDAO.getOrderById(orderId);
         if (order == null) {
             throw new IllegalArgumentException("Order not found");
@@ -58,7 +49,12 @@ public class PaymentService {
         payment.setPaymentStatus("Completed");
 
         int paymentId = paymentDAO.createPayment(payment);
-        return paymentId > 0;
+        if (paymentId > 0) {
+            // Update order payment status
+            orderDAO.updatePaymentStatus(orderId, "Completed");
+            return true;
+        }
+        return false;
     }
 
     /**

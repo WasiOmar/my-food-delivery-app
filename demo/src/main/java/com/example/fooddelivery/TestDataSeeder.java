@@ -21,14 +21,24 @@ public class TestDataSeeder {
             db = DatabaseConnection.getInstance();
             conn = db.getConnection();
 
-            // Create a user
+            // Create a regular user
             UserDAO userDAO = new UserDAO();
             User user = new User();
             user.setName("John Doe");
             user.setEmail("john@example.com");
             user.setPassword("password123");
+            user.setAdmin(false);
             int userId = userDAO.createUser(user);
             System.out.println("Created user with ID: " + userId);
+
+            // Create an admin user
+            User admin = new User();
+            admin.setName("Admin");
+            admin.setEmail("admin@foodapp.com");
+            admin.setPassword("admin123");
+            admin.setAdmin(true);
+            int adminId = userDAO.createUser(admin);
+            System.out.println("Created admin user with ID: " + adminId);
 
             // Create a restaurant
             RestaurantDAO restaurantDAO = new RestaurantDAO();

@@ -1,10 +1,11 @@
 package com.example.fooddelivery.model;
 
+import java.util.List;
+
 import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
-import java.util.List;
 
 /**
  * Represents a user.
@@ -27,6 +28,9 @@ public class User {
     // Order history (populated by getUserProfile)
     @XmlElement(name = "orderHistory")
     private List<Order> orderHistory;
+
+    @XmlElement(name = "isAdmin")
+    private boolean isAdmin;
 
     // Required for JAXB
     public User() {
@@ -77,5 +81,13 @@ public class User {
 
     public void setOrderHistory(List<Order> orderHistory) {
         this.orderHistory = orderHistory;
+    }
+
+    public boolean isAdmin() {
+        return isAdmin;
+    }
+
+    public void setAdmin(boolean admin) {
+        isAdmin = admin;
     }
 }

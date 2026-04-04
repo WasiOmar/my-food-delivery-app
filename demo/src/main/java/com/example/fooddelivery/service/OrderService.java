@@ -9,12 +9,14 @@ import com.example.fooddelivery.dao.MenuItemDAO;
 import com.example.fooddelivery.dao.OrderDAO;
 import com.example.fooddelivery.dao.PaymentDAO;
 import com.example.fooddelivery.dao.RestaurantDAO;
+import com.example.fooddelivery.dao.UserDAO;
 import com.example.fooddelivery.model.MenuItem;
 import com.example.fooddelivery.model.Order;
 import com.example.fooddelivery.model.OrderConfirmation;
 import com.example.fooddelivery.model.OrderItem;
 import com.example.fooddelivery.model.OrderStatusResponse;
 import com.example.fooddelivery.model.Restaurant;
+import com.example.fooddelivery.model.User;
 import com.example.fooddelivery.util.DatabaseConnection;
 
 /**
@@ -26,6 +28,7 @@ public class OrderService {
     private final MenuItemDAO menuItemDAO;
     private final RestaurantDAO restaurantDAO;
     private final PaymentDAO paymentDAO;
+    private final UserDAO userDAO;
     private final DatabaseConnection dbConnection;
 
     public OrderService() {
@@ -33,6 +36,7 @@ public class OrderService {
         this.menuItemDAO = new MenuItemDAO();
         this.restaurantDAO = new RestaurantDAO();
         this.paymentDAO = new PaymentDAO();
+        this.userDAO = new UserDAO();
         this.dbConnection = DatabaseConnection.getInstance();
     }
 
@@ -184,5 +188,46 @@ public class OrderService {
      */
     public List<Order> getRestaurantOrders(int restaurantId) throws SQLException {
         return orderDAO.getOrdersByRestaurant(restaurantId);
+    }
+
+    /**
+     * Get pending orders (paid but not delivered) for admin approval.
+     */
+    public List<Order> getPendingOrders() throws SQLException {
+        List<Order> pendingOrders = orderDAO.getPendingOrders();
+
+        // Enrich with user and restaurant info
+        for (Order order : pendingOrders) {
+            // Add restaurant name
+            Restaurant restaurant = restaurantDAO.getRestaurantById(order.getRestaurantId());
+            if (restaurant != null) {
+                order.setRestaurantName(restaurant.getName());
+            }
+            // Add user name
+            User user = userDAO.getUserById(order.getUserId());
+            if (user != null) {
+                order.setUserName(user.getName());
+            }
+        }
+
+        return pendingOrders;
+    }
+
+    /**
+     * Approve an order for delivery (mark as delivered).
+     */
+    public boolean approveOrder(int orderId) throws SQLException {
+        // Validate order exists
+        Order order = orderDAO.getOrderById(orderId);
+        if (order == null) {
+            throw new IllegalArgumentException("Order not found");
+        }
+
+        // Only allow approval if payment is completed
+        if (!"Completed".equals(order.getPaymentStatus())) {
+            throw new IllegalArgumentException("Payment not completed for this order");
+        }
+
+        return orderDAO.updateOrderStatus(orderId, "Delivered");
     }
 }

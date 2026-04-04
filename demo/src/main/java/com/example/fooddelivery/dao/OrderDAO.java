@@ -204,6 +204,15 @@ public class OrderDAO extends BaseDAO<Order> {
     }
 
     /**
+     * Update order payment status.
+     */
+    public boolean updatePaymentStatus(int orderId, String status) throws SQLException {
+        String sql = "UPDATE orders SET payment_status = ? WHERE order_id = ?";
+        int rows = update(sql, status, orderId);
+        return rows > 0;
+    }
+
+    /**
      * Get order items for an order.
      */
     public List<OrderItem> getOrderItems(int orderId) throws SQLException {
@@ -239,5 +248,20 @@ public class OrderDAO extends BaseDAO<Order> {
     public Order getOrderById(int orderId) throws SQLException {
         String sql = "SELECT * FROM orders WHERE order_id = ?";
         return findById(sql, orderId);
+    }
+
+    /**
+     * Get pending orders that are paid but not yet delivered.
+     * Used by admin to approve orders for delivery.
+     */
+    public List<Order> getPendingOrders() throws SQLException {
+        String sql = "SELECT * FROM orders WHERE payment_status = 'Completed' AND order_status != 'Delivered'";
+        return executeQuery(sql, rs -> {
+            List<Order> list = new ArrayList<>();
+            while (rs.next()) {
+                list.add(mapRow(rs));
+            }
+            return list;
+        });
     }
 }

@@ -21,10 +21,12 @@ public class RestaurantService {
 
     /**
      * Get nearby restaurants based on delivery address.
-     * (Simple implementation: returns all restaurants; in real app, would use geolocation)
+     * Filters by location using a simple LIKE query.
      */
     public List<Restaurant> getNearbyRestaurants(String deliveryAddress) throws SQLException {
-        // For MVP, just return all restaurants. A real implementation would filter by location/distance.
+        if (deliveryAddress != null && !deliveryAddress.trim().isEmpty()) {
+            return restaurantDAO.getRestaurantsByLocation(deliveryAddress);
+        }
         return restaurantDAO.getAllRestaurants();
     }
 

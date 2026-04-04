@@ -23,6 +23,7 @@ com\example\fooddelivery\service\RestaurantService.class
 com\example\fooddelivery\model\Restaurant.class
 com\example\fooddelivery\service\MenuService.class
 com\example\fooddelivery\service\PaymentService.class
+com\example\fooddelivery\endpoint\AdminEndpoint.class
 com\example\fooddelivery\endpoint\MenuEndpoint.class
 com\example\fooddelivery\dao\UserDAO.class
 com\example\fooddelivery\model\User.class

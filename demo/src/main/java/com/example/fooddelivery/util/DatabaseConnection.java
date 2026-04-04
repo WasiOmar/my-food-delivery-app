@@ -105,9 +105,16 @@ public class DatabaseConnection {
                     user_id INTEGER PRIMARY KEY AUTOINCREMENT,
                     name TEXT NOT NULL,
                     email TEXT UNIQUE NOT NULL,
-                    password TEXT NOT NULL
+                    password TEXT NOT NULL,
+                    is_admin BOOLEAN DEFAULT 0
                 )
             """);
+            // Add is_admin column if it doesn't exist (for existing DBs)
+            try {
+                stmt.execute("ALTER TABLE users ADD COLUMN is_admin BOOLEAN DEFAULT 0");
+            } catch (SQLException e) {
+                // Column may already exist
+            }
 
             // Orders table
             stmt.execute("""

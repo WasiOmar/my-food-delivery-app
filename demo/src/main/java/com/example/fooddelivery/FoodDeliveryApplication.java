@@ -1,5 +1,6 @@
 package com.example.fooddelivery;
 
+import com.example.fooddelivery.endpoint.AdminEndpoint;
 import com.example.fooddelivery.endpoint.MenuEndpoint;
 import com.example.fooddelivery.endpoint.OrderEndpoint;
 import com.example.fooddelivery.endpoint.PaymentEndpoint;
@@ -51,6 +52,12 @@ public class FoodDeliveryApplication {
             String paymentUrl = "http://localhost:8081/payment";
             paymentEndpoint.publish(paymentUrl);
             System.out.println("Payment Service published at: " + paymentUrl + "?wsdl");
+
+            // Publish Admin Service
+            Endpoint adminEndpoint = Endpoint.create(new AdminEndpoint());
+            String adminUrl = "http://localhost:8081/admin";
+            adminEndpoint.publish(adminUrl);
+            System.out.println("Admin Service published at: " + adminUrl + "?wsdl");
 
             System.out.println("\nAll services are running. Press Ctrl+C to stop.\n");
 
