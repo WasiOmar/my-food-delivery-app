@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * Represents a menu item.
  */
-@XmlRootElement(name = "MenuItem")
+@XmlRootElement(name = "menuItem")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class MenuItem {
     @XmlElement(name = "itemId")

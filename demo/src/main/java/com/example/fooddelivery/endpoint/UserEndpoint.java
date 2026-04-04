@@ -1,12 +1,14 @@
 package com.example.fooddelivery.endpoint;
 
+import java.sql.SQLException;
+
 import com.example.fooddelivery.model.User;
 import com.example.fooddelivery.service.UserService;
+
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
 import jakarta.jws.WebService;
 import jakarta.jws.soap.SOAPBinding;
-import java.sql.SQLException;
 
 /**
  * SOAP endpoint for user-related operations.

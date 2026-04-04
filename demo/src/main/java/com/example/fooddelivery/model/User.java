@@ -9,7 +9,7 @@ import java.util.List;
 /**
  * Represents a user.
  */
-@XmlRootElement(name = "User")
+@XmlRootElement(name = "user")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class User {
     @XmlElement(name = "userId")

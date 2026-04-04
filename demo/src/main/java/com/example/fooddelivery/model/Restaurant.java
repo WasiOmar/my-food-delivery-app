@@ -8,7 +8,7 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 /**
  * Represents a restaurant entity.
  */
-@XmlRootElement(name = "Restaurant")
+@XmlRootElement(name = "restaurant")
 @XmlAccessorType(XmlAccessType.FIELD)
 public class Restaurant {
     @XmlElement(name = "restaurantId")
